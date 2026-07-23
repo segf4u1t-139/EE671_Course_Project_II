@@ -1,0 +1,651 @@
+\documentclass[11pt]{article}
+
+%----------------------------------------------------------------------------------------
+%   PAGE LAYOUT & GEOMETRY
+%----------------------------------------------------------------------------------------
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fancyhdr} % For custom headers and footers
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+%----------------------------------------------------------------------------------------
+%   FONTS & TYPOGRAPHY
+%----------------------------------------------------------------------------------------
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern} % Use the Latin Modern font, a modern take on Computer Modern
+\usepackage{microtype} % Subtly improves typography (justification, spacing)
+
+%----------------------------------------------------------------------------------------
+%   PACKAGES FOR CONTENT
+%----------------------------------------------------------------------------------------
+
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{float} % To put Images and Tables where they are supposed to go (use the [H] to use this)
+\usepackage{listings} % For code blocks
+\usepackage{booktabs} % For professional-looking tables
+\usepackage{caption}  % For customized captions
+
+%----------------------------------------------------------------------------------------
+%   COLORS & THEME
+%----------------------------------------------------------------------------------------
+
+\usepackage{xcolor}
+
+% Define a professional color palette
+\definecolor{primaryblue}{HTML}{0D47A1} % Dark blue for main titles
+\definecolor{secondaryblue}{HTML}{1976D2} % Lighter blue for subtitles
+\definecolor{rulecolor}{HTML}{AAAAAA} % Light gray for rules
+\definecolor{linkcolor}{HTML}{42A5F5} % Bright blue for hyperlinks
+
+% Code listing colors (from your original code)
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+%----------------------------------------------------------------------------------------
+%   HEADER & FOOTER CONFIGURATION
+%----------------------------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+\fancyhead[L]{\nouppercase{\leftmark}} % Current section title on the left
+\fancyhead[R]{\thepage} % Page number on the right
+\renewcommand{\headrulewidth}{0.4pt}
+% \renewcommand{\headrulecolor}{rulecolor}
+
+%----------------------------------------------------------------------------------------
+%   SECTION & TITLE STYLING
+%----------------------------------------------------------------------------------------
+
+\usepackage{titlesec}
+
+% Customize section headings
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primaryblue}} % Format
+  {\thesection.} % Label
+  {1em} % Separation
+  {} % Code before
+  [\color{rulecolor}\titlerule] % Code after (a rule below the title)
+
+% Customize subsection headings
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{secondaryblue}}
+  {\thesubsection.}
+  {1em}
+  {}
+
+%----------------------------------------------------------------------------------------
+%   HYPERLINKS, CAPTIONS, & TABLE OF CONTENTS
+%----------------------------------------------------------------------------------------
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkcolor,
+    filecolor=magenta,      
+    urlcolor=secondaryblue,
+    citecolor=secondaryblue,
+    pdftitle={EE671: VLSI Design - Course Project 1},
+    pdfauthor={A. Bapat, D. Methre, P. Malpani, S. Patni},
+}
+
+% Customize figure and table captions
+\captionsetup{
+    labelfont={bf, color=secondaryblue},
+    textfont=it,
+    skip=4pt,
+    singlelinecheck=false,
+}
+
+%----------------------------------------------------------------------------------------
+%   CODE LISTING STYLE
+%----------------------------------------------------------------------------------------
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                   
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    frame=tb, % Add a frame on top and bottom
+    framerule=0.5pt,
+    rulecolor=\color{black!20}
+}
+\lstset{style=mystyle} % Set the default style for all listings
+\usepackage{listings}
+\usepackage{xcolor}
+
+% colors
+\definecolor{spicebg}{rgb}{0.98,0.98,0.98}
+\definecolor{spicekw}{rgb}{0.1,0.2,0.6}
+\definecolor{spicecom}{rgb}{0.0,0.5,0.0}
+\definecolor{spicestr}{rgb}{0.7,0.1,0.1}
+
+\lstdefinelanguage{ngspice}{
+  alsoletter={.}, % <<-- THIS is what makes .tran match as a keyword!
+  morekeywords={.include,.model,.subckt,.ends,.param,.option,.tran,.ac,.dc,.tf,.noise,.op,.print,.plot,.measure,.meas,.end},
+  sensitive=true,
+  morecomment=[f][\color{spicecom}][0]{*}, % '*' comment only at start of line
+  morecomment=[l][\color{spicecom}]{,},   % ',' comment until EOL
+  morestring=[b]",
+}
+
+\lstdefinestyle{ngspicestyle}{
+  language=ngspice,
+  backgroundcolor=\color{spicebg},
+  keywordstyle=\color{spicekw}\bfseries,
+  commentstyle=\color{spicecom}\itshape,
+  stringstyle=\color{spicestr},
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!30},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=5pt,
+}
+%----------------------------------------------------------------------------------------
+%   DOCUMENT INFORMATION
+%----------------------------------------------------------------------------------------
+
+\title{EE671: VLSI Design \\ Course Project 2}
+\author{Advay Bapat (23B1225) \\ Dinesh Methre (23B1228) \\ Pranav Malpani (23B1279) \\ Suketu Patni (23B1299)}
+\date{\today}
+
+%========================================================================================
+%   BEGIN DOCUMENT
+%========================================================================================
+\begin{document}
+
+% Custom Title Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    
+    {\Huge\bfseries\color{primaryblue} EE671: VLSI Design}
+    
+    \vspace{1cm}
+    
+    {\LARGE\bfseries\color{secondaryblue} Course Project 2}
+    
+    \vspace{2cm}
+    \color{rulecolor}\rule{\linewidth}{1pt}
+    \vspace{2.5cm}
+    
+    {\Large \textbf{Authors}}
+    
+    \vspace{1cm}
+    
+    {\large
+    Advay Bapat (23B1225) \\[0.3cm]
+    Dinesh Methre (23B1228) \\[0.3cm]
+    Pranav Malpani (23B1279) \\[0.3cm]
+    Suketu Patni (23B1299)
+    }
+    
+    \vfill % Pushes the date to the bottom
+    
+    {\large \today}
+    
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+We have in this project implemented an 8-bit Integer Matrix Arithmetical Logical Unit (ALU), equipped with addition, subtraction, transpose, inverse and matrix multiplication functionality for matrices upto $3\times3$ in order.\\
+
+The design features an internal memory for random access and storing intermediate results. In our view, this design should be more efficient than instantiating different registers at each stage of the computation, which would significantly increase the size and might create problems during physical design.\\
+
+The device also supports a single bus for loading in the data and reading the result. This was created so that the testbench could interact with the design and RTL and make testing much simpler. Strictly speaking, this I/O is not required if the ALU is to be integrated directly on a larger chip.\\
+
+We think the matrix multiplier and inverse features in our design could replace the higher-level implementations of these algorithms, due to being specifically designed for these operations and as a result being parallelized.
+
+\section{Literature Review}
+Systolic arrays have a very interesting and shrouded history, being first used in WW2 to crack German ciphers. Because of confidentiality, the credit for their discovery is often given to H.T. Kung and C.E. Leiserson in their seminal 1978 paper, \textit{"Systolic Arrays (for VLSI)"}. The proposal was of a network of identical processing elements (PEs) designed to rhythmically compute and pass data through the system. The primary motivation was to maximize data locality. In this architecture, once a data item is fetched from memory, it traverses through multiple PEs, being reused for multiple operations before returning to memory, thereby significantly reducing memory access energy and bandwidth requirements. \\
+The most common implementation as in today is characterized by a 2D grid of systolic elements, each of which has a multiplier and an accumulator, and is capable of accepting two inputs and giving two outputs. Their specific working is discussed in detail in the paper. Their original application was for heavy and dense linear algebra applications, and they are still used for it today, but now they have multiple other uses as well, owing to the AI boom. Perhaps their most pertinent uses is in NPUs (Neural Processing Units) and TPUs (Tensor Processing Units), which form the backbone of modern AI computations. But apart from such commercial chips which are application specific, most "hobby-project" systolic array implementations (or those in academia) are done on FPGAs and not ASICs owing to the high amount of multipliers required. So a physical design of systolic arrays is quite novel.
+
+
+
+
+
+\section{Verilog Design}
+The following was the structure that we followed while making the design in verilog. 
+\subsection{Memory Layout}
+Note, the ALU has 39 bytes of memory (with indices ranging from 36 to -2), structured as follows:
+\begin{itemize}
+    \item \textbf{\texttt{mem[36]}:} Stores the row and column lengths of A and B.
+    \begin{itemize}
+        \item \textbf{7-6:} Rows of A.
+        \item \textbf{5-4:} Rows of B.
+        \item \textbf{3-2:} Columns of A.
+        \item \textbf{1-0:} Columns of B.
+    \end{itemize}
+    \item \textbf{\texttt{mem[35]} - \texttt{mem[27]}:} These are the (row-wise) entries of the matrix A. We have used fixed addressing for each possible (row index , col. index) pair, i.e. $A_{11}$ is always at \texttt{mem[35]}, $A_{12}$ is always at \texttt{mem[34]}, $A_{31}$ at \texttt{mem[29]}, etc. Whenever the order of the matrix is other than $3\times3$, we still assume it to be $3\times3$, only with appropriate 0-padding.
+    \item \textbf{\texttt{mem[26]} - \texttt{mem[18]}:} These are the (row-wise) entries of the matrix B. Similar to A, $B_{11}$ is always at \texttt{mem[26]}, $B_{12}$ is always at \texttt{mem[25]}, $B_{31}$ at \texttt{mem[20]}, etc. The same 0-padding rule is followed.
+    \item \textbf{\texttt{mem[17]} - \texttt{mem[0]}:} These are the (row-wise) entries (results) of the matrix C, corresponding to the opcode given. The same rule as above matrices is applied, the only difference being that the entries of C can now take up 16 bits instead of 8 (due to multiplication being an available operation). So, $C_{11}$ corresponds to \texttt{\{mem[17]},\texttt{mem[16]\}}, and so on.
+
+    \item \textbf{\texttt{mem[-1]} - \texttt{mem[-2]}:} This is the place where the determinant of the matrix A is stored, in the case of the opcode being \texttt{inv}.
+
+    
+\end{itemize}
+
+\subsection{ALU state machine}
+
+After some trial and error, we landed on the following state machine (Displayed in Fig.~\ref{fig:fsm}).
+
+\subsubsection*{Init}
+The initial state is \texttt{s0}. Upon receiving the reset signal, the finite state machine (FSM) goes to \texttt{s0}. The FSM leaves this state only upon receiving an \texttt{enable} pulse and a valid opcode. The next state is decided through the opcode received.
+
+\subsubsection*{Order Checking States}
+If the opcode corresponds to addition, subtraction, multiplication, or inversion, the FSM transitions to a specific order-checking state to validate the matrix dimensions stored in \texttt{mem[36]}.
+
+\begin{itemize}
+    \item \textbf{Addition/Subtraction (\texttt{s\_addsub\_order\_check}):} The FSM checks if the row counts match (\texttt{mem[36][7:6] == mem[36][5:4]}) and if the column counts match (\texttt{mem[36][3:2] == mem[36][1:0]}). If valid, it transitions to \texttt{s\_add} or \texttt{s\_sub}, otherwise, it raises \texttt{ord\_err} and returns to \texttt{s0}.
+    \item \textbf{Multiplication (\texttt{s\_mul\_order\_check}):} The FSM checks if the columns of Matrix A equal the rows of Matrix B (\texttt{mem[36][3:2] == mem[36][5:4]}). If valid, it transitions to \texttt{s\_mul} otherwise, it raises \texttt{ord\_err} and returns to \texttt{s0}.
+    \item \textbf{Inversion (\texttt{s\_inv\_order\_check}):} The FSM checks if the input is a square matrix by comparing rows to columns (\texttt{mem[36][7:6] == mem[36][3:2]}). If valid, it transitions to \texttt{s\_inv3}, otherwise, it raises \texttt{ord\_err} and returns to \texttt{s0}.
+\end{itemize}
+
+\subsubsection*{Calculation States}
+For operations requiring element-wise processing (Mul) or sequential calculation (Add, Sub, Transpose, Inverse), the FSM uses an internal counter \texttt{index\_count} ranging from 0 to 9.
+
+\begin{itemize}
+    \item \textbf{Add/Sub/Transpose (\texttt{s\_add}, \texttt{s\_sub}, \texttt{s\_t}):} In these states, \texttt{mux\_en} is set high. The ALU computes the result for the current index of C, and writes it to the resulting location in memory. The counter increments on every clock cycle. Thus, the computation is serial, and uses only one adder. When \texttt{index\_count} reaches 9 (all of the entries of C are computed), \texttt{mux\_en} is disabled, and the FSM transitions to \texttt{s\_done\_pulse}.
+    \item \textbf{Inverse (\texttt{s\_inv3}):} This state calculates cofactors and the determinant.\texttt{mux\_en} is high to write cofactor results. During indices 0, 1, and 2, the determinant of the Minor matrices is accumulated in \texttt{det\_accum} using column 0 expansion. When \texttt{index\_count} reaches 9, the calculated determinant is written to \texttt{mem[-1]} and \texttt{mem[-2]}. Simultaneously at count 9, if \texttt{det\_accum} is 0, the \texttt{singular\_err} flag is raised. The FSM then transitions to \texttt{s\_done\_pulse}.
+\end{itemize}
+
+\subsubsection*{Multiplication Sequence}
+Matrix multiplication is handled by an external systolic array and requires this sequence of states in the following order:
+\begin{enumerate}
+    \item \textbf{\texttt{s\_mul}:} The FSM asserts \texttt{mul\_start} for one cycle to initialize the systolic array and immediately transitions to \texttt{s\_mul2}.
+    \item \textbf{\texttt{s\_mul2}:} The FSM waits in this state until the \texttt{mul\_done} signal is received from the systolic array, indicating calculation completion.
+    \item \textbf{\texttt{s\_mul\_write}:} Upon completion, the FSM asserts \texttt{mux\_en} to write the aggregate results from the systolic array into memory. It then transitions to \texttt{s\_done\_pulse}.
+\end{enumerate}
+
+\subsubsection*{Completion and Streaming}
+\begin{itemize}
+    \item \textbf{\texttt{s\_done\_pulse}:} This state asserts the \texttt{done\_final} signal for a single clock cycle, indicating that the ALU operation is complete and memory is updated. It transitions unconditionally to \texttt{s\_stream}.
+    \item \textbf{\texttt{s\_stream}:} The FSM streams the results back to the testbench. It asserts \texttt{result\_valid}. It reads data from memory using \texttt{read\_ptr}, which decrements from 17 down to -2 (covering the Result Matrix and the Determinant). Once \texttt{read\_ptr} reaches -2, the streaming is complete, and the FSM resets to the idle state \texttt{s0}.
+\end{itemize}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{fsm.jpg}
+    \caption{State transition diagram for the ALU.}
+    \label{fig:fsm}
+\end{figure}
+\subsection{Addition/Subtraction}
+
+The Adder/Subtractor implemented is a standard 16-bit Kogge Stone Adder with the $C_{in}$ now acting as a control bit for subtraction as well as the carry. The input to the Kogge Stone Adder is either 8-bit inputs that are extended internally or 16-bit inputs with the output being 16-bit.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Kogge_Stone_16bit.png}
+    \caption{Kogge Stone Adder for 16-bit Inputs.}
+    \label{fig:placeholder}
+\end{figure}
+\newpage
+\subsection{Inverse}
+
+Apart from transpose, this is the only other unary operation we have implemented. Since for a matrix to even be considered invertible, he number of rows must be equal to the number of columns, the operation starts, as with others, by first checking if its inputs satisfy this condition, in the state \verb|s_inv_order_check|. Once this check has been cleared, it (like the addition, subtraction and transpose states) goes through 9 passes of incrementation of the \verb|index_count|, and for each pass, a combinational block determines the inputs to give the \verb|det_2x2| instance, which correspond to the 2x2 submatrix made by removing the row and column of an element at that \verb|target_idx|. \verb|target_idx| is a 4-bit wire that keeps track of the \verb|index_-count| mirrored across the matrix diagonal. We used simple K-maps to determine a cheap combinational logic to find \verb|target_idx| from \verb|index_count|. \verb|det_minor| (the raw value of the determinant) and consequently \verb|inv_result| (the actual cofactor i.e. adjusted for sign)are two 16 bit wires driven by the output of the 2x2 determinant module. It is easily seen that an easy way to determine the required sign is to look at the least significant bit of the \verb|index_count|. Lastly, as in the other operations, it is written to the 144-bit wire \verb|data_src_3| which is then muxed with the other operations and written to memory. It is important to note that, because we follow a fixed memory addressing system, we are always taking inverses of 3x3 matrices. In case 2x2 or 1x1 matrices are input, they must be padded into a 3x3 matrix by putting '1's on all the remaining diagonal entries and '0's everywhere else. 
+
+\subsection{Multiplication}
+
+The Multiplication is done by first computing the partial products using modified booth encoding and then using the Wallace Multiplier implementation to reduce them. The standard implementation of the Booth-Wallace multiplier for an 8-bit $\times$ 8-bit multiplication is used.
+
+\subsection{Systolic Matrix Multiplier}
+
+To perform the matrix multiplication part of this project, we decided to use systolic arrays rather than using the standard way of doing the matrix multiplication. This leads to a much faster implementation due to parallel computation. \\
+
+The systolic array is a network of data processing units(DPUs) computing partial products and using from the data it receives each clock cycle from upstream and passes it downstream. The data received is a spatially skewed version of the input matrices A and B, shifting each row of A by one more than the previous row/column and shifting each column of B by one more than the previous row/column and padding it with a dummy input zero(0). An example of the operation for two 2x2 matrices is shown below.
+
+\subsubsection{Systolic Entry Module}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Systolic_Array_Example.png}\\
+    \caption{Using Systolic Arrays for Matrix Multiplier.}
+    \label{fig:systolic}
+\end{figure}
+As seen in Fig.~\ref{fig:systolic}, and in standard systolic array implementations, the input has to be temporally skewed. The skew increases as we go down the rows and across the columns. To not overcomplicate the ALU, we made a new module which latches on all the three entries together and handles the skewing and the filling in of the values internally, called the \texttt{entry\_module}.
+
+\subsubsection{Matrix Multiplier}
+This is the main controller module which takes the inputs in from the systolic entry modules, and controls 9 process elements. The main task of this module is to synchronize the data transfer between process elements. It also controls the final outputs given by process elements.
+
+\subsubsection{Process Elements}
+This is the main workhorse of the matrix multiplier. Each Process Element houses a combinational adder and a multiplier, the same as described above. It also has an accumulator to add the elements of the dot product between rows of A and columns of B. Additionally, it performs the function of transferring the inputs (labelled \texttt{left} and \texttt{up} it gets) to the next process element via outputs (labelled \texttt{right} and \texttt{down}). It also keeps track of the number of computations that it is expected to do (based on the input given by matrix multiplier), and raises the \texttt{done} flag, when it is done with the specified number of steps.
+
+
+\subsection{I/O}
+As mentioned earlier, we have chosen to have an internal memory. This memory can be written to and be read out of, by the testbench serially. The write to memory happens before sending the \texttt{enable} pulse, and the read happens after receiving the \texttt{result\_valid} signal, when the ALU has completed computation and reached the \texttt{s\_stream} state.\\
+
+Our main focus was optimizing the speed of computation and the size of ALU and not exactly the time to setup the ALU for computation, as we believe this can be easily bypassed if this ALU is integrated directly on a larger chip. Also, we found that the synthesis tool does not synthesize the memory unless something is driving it, which led us to use this method, where the testbench actually explicitly interacts with it through pins.
+
+\subsection{GTKWave forms}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Taking_Inputs.png}
+    \caption{Taking Inputs}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Add_Enable.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Add_write_result.png}
+    \caption{Add - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Sub_Enable.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Sub_write_result.png}
+    \caption{Sub - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Mul_Enable.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Mul_write_result.png}
+    \caption{Mul - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Transpose_Enable.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Tanspose_write_result.png}
+    \caption{Transpose - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Inverse_Enable.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PreSynthesis/Inverse_write_result.png}
+    \caption{Inverse - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{Synthesis}
+
+Now that we have the ALU fully written and tested with the testbench, now we can move to the Synthesis. Due to the premade scripts, we adjusted the code by setting the FSM (Finite State Machine) as the Top level and include every other file in it and therefore, there was no need to change the basename as well.
+
+After editing the constraints.sdc file to change the clock to 100MHz and adding the pins. The output of each of the reports generated are shown below
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Timing_Report.png}
+    \caption{Output of the timing.rpt}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Area_Report.png}
+    \caption{Output of the area.rpt}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Gates_Report.png}
+    \caption{Output of the gates.rpt}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Power_Report.png}
+    \caption{Output of the power.rpt}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Summary_Report.png}
+    \caption{Output of the summary.rpt}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\subsection{GTKWave forms}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Reading.png}
+    \caption{Taking Inputs}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Add_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Add_2.png}
+    \caption{Add - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Sub_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Sub_2.png}
+    \caption{Sub - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Mul_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Mul_2.png}
+    \caption{Mul - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Trans_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Trans_2.png}
+    \caption{Transpose - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Inv_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_Synthesis/Inv_2.png}
+    \caption{Inverse - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\section{Physical Design}
+
+Now that we have the RTL generated, we can finally move on to the final step of this process, that being the Physical Design. After editing the pnr.tcl and mmmc.tcl file to set the basename and adding all of the pins we were all set to the do the physical design. Initially, when the physical design is synthesized, we got a total of 4 DRC violations with no other violations in Antenna, Connectivity and in the Timing. To mitigate this, we used the Innovus tool command \verb|ecoRoute| which helped us elminate the DRC violations without introducing any other violations in Antenna, Connectivity or Timings. Please note that for the Physical Design, we made a new file called \verb|pnr2.tcl|(explored in the Instructions to Replicate section of the report) and a line addition to the \verb|innovus_PnR.sh|.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Physical Layout.png}
+    \caption{Physical Layout}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\subsection{GTKWave forms}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Read.png}
+    \caption{Taking Inputs}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Add_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Add_2.png}
+    \caption{Add - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Sub_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Sub_2.png}
+    \caption{Sub - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Mul_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Mul_2.png}
+    \caption{Mul - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Trans_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Trans_2.png}
+    \caption{Transpose - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Inv_1.png}
+    \includegraphics[width=0.5\linewidth]{GTKWave_PostSynthesis/Inv_2.png}
+    \caption{Inverse - Enable and Output}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{Table of Reports}
+\begin{table}[H]
+\centering
+\caption{Table of Performance}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Value} \\ 
+\hline
+Clock Frequency        &  100 MHz\\ 
+\hline
+Worst Case Setup Slack &  4.433 ns\\ 
+\hline
+Worst Case Hold Slack  & 0.007 ns \\ 
+\hline
+Design Area            &  22305.24 $\mu m^2$\\ 
+\hline
+Internal Power         &  2.636 $\mu$W\\ 
+\hline
+Switching Power        &  0.9152 $\mu$W\\ 
+\hline
+Leakage Power          &  0.7432 $\mu$W\\ 
+\hline
+Total Power            &  4.294 $\mu$W\\ 
+\hline
+\end{tabular}
+\end{table}
+
+
+\section{Instructions to Replicate}
+
+This section is to guide the user on how to go from the Verilog files to the Physical Design. The Verilog to RTL is largely unchanging, running the \verb|genus_synthesis.sh| script would output the RTL file in the Verification directory. But there is a slight change to the RTL to GDSII part of the process,where we normally execute the Physical Process and automatically exiting and recall Innovus to now execute the elusive aforementioned \verb|pnr2.tcl|. This tcl script was added late in the process and it starts with restoring the design and running the \verb|ecoRoute| command before re-writing all of the netlists, exporting the DRC-free Design and the various timings reports. This change was made to ease the burden on the user in manually fixing the DRC violations and then generating all the reports.
+
+
+
+\section{Challenges faced}
+\begin{enumerate}
+    \item \textbf{Inability of tool to design the original promised design}: Initially, the plan was to use 32-bit integers and a maximum order of 4x4 for the ALU. However, upon testing a smaller version of the memory that would actually be required, we found that the tool was unable to synthesize said memory without throwing DRC violations. This led us to relax our specifications (as mentioned in a mail to the instructor and subsequently approved by him). This caused a significant delay and made us choose the current specifications of 8-bit integers and a maximum order of 3x3. Further, once we realized how to make DRC violations go away, it was too close to the submission deadline for us to make any changes to our architecture.
+    \item \textbf{2D memory synthesizing}: Upon resorting to the smaller memory, we tried to synthesize that with the ALU believing that it should work, but upon synthesis it was revealed that the synthesis tool wouldn't synthesize the memory unless an input pin drove it (this has been expanded upon in the I/O section).
+    \item \textbf{Matrix multiplier specific issue}: It was a difficult task to integrate the clocking requirements of the matrix multiplier with the ALU which was worsened by the complexity of blocking and non-blocking assignments. Even though the matrix multiplier was working by itself, coupling it with the ALU still took a long time and lots of debugging.
+    \item \textbf{Difficulty in fixing DRC violations}: Upon doing all of the above debugging and a successful synthesis, we got down to 4 DRC violations. This was subsequently resolved using the \verb|ecoRoute| command manually after the \verb|pnr.tcl| file had been executed. It was also required that the design and reports be saved manually after this step. Adding it directly in \verb|pnr.tcl| didn't work, since somehow a different behaviour was observed in the 2 cases: one, where directives were directly given in \verb|pnr.tcl|, and the other in which they were input manually in a running innovus shell. This made it very hard to automate the process by using a single file, as we wanted it to be reproducible for evaluation and therefore be able to be run by a single command. Thus, we came up with \verb|pnr2.tcl|, which would be run by \verb|innovus_PnR.sh| after it was done with the first script. This has now sucessfully been automated, and everything now works with the single \verb|./innovus_PnR.sh| shell command. The extra file, \verb|pnr2.tcl| is elaborated upon in the "How to replicate" section.
+    \item \textbf{Disk space issues}: A few hours before the submission deadline, there were multiple cases of disk space being full on the common server. This cost us some delays as we hadn't backed up our project repository to our local machines and also delayed us from getting relevant screenshots from other windows like GTKWave and Innovus, due to the X11 forwarding breaking.
+\end{enumerate}
+\newpage
+
+\section{Contributions}
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\textwidth}{@{} l X @{}}
+\toprule
+\textbf{Name} & \textbf{Contributions} \\
+\midrule
+
+Advay Bapat &
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[leftmargin=*,itemsep=0pt,parsep=0pt]
+  \item Constructed the entire matrix multiplication machinery, systolic entry modules, process elements.
+  \item Debugging the ALU, making the ALU testbench.
+  \item Determinant of 2x2 module.
+  \item Report making and proofreading of the Verilog design section.
+\end{itemize}
+\end{minipage}
+\\
+\midrule
+
+Dinesh Methre &
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[leftmargin=*,itemsep=0pt,parsep=0pt]
+  \item Constructed the Kogge Stone adder–subtractor.
+  \item Debugging the ALU.
+  \item Physical design and synthesis of the ALU.
+  \item Report making and proofreading of the physical design section.
+\end{itemize}
+\end{minipage}
+\\
+\midrule
+
+Pranav Malpani &
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[leftmargin=*,itemsep=0pt,parsep=0pt]
+  \item Constructed ALU state machine (adder–subtractor and FSM).
+  \item Debugging the ALU and ALU testbench.
+  \item Construction of the 8x8 Wallace–Booth multiplier and debugging of ALU.
+  \item Report making and proofreading of the Verilog design section.
+\end{itemize}
+\end{minipage}
+\\
+\midrule
+
+Suketu Patni &
+\begin{minipage}[t]{\linewidth}
+\begin{itemize}[leftmargin=*,itemsep=0pt,parsep=0pt]
+  \item Constructed ALU state machine.
+  \item Inverse, determinant and transpose functionalities.
+  \item Physical design and synthesis of the ALU.
+  \item Report making and proofreading of the physical design, literature review and inverse section.
+\end{itemize}
+\end{minipage}
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\end{document}
